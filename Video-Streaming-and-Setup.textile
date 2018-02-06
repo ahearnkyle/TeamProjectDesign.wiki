@@ -6,3 +6,8 @@ WINDOWS:
 1.Open your Control Panel and go to Network and Internet -> Network and Sharing Center -> Change adapter settings (should be on the right when you are in the Network and Sharing Center.).
 2. Once inside of the Change adapter settings menu find your Wifi network connection and right click on it and select properties (this might require admin privileges)
 3.Once the Wifi properties appear you are going to search the "This connection uses the following items:" table for "Internet Protocal Version 4 (TCP/IPv4)". SELECT (do not uncheck this properties) and the click Properites. 
+4.When the Internet Protocal Version 4 window appears you are going to need to select the "Use the following IP address:" properties and fill in the following value:
+IP address: 192.169.2.105
+Subnet mask: 255.255.255.0
+Default gateway: (IP address of the Pi) 192.168.2.1 from the tutorial
+
