@@ -5,3 +5,4 @@ Below are the changes that you will have to make to your client machine to have 
 WINDOWS:
 1.Open your Control Panel and go to Network and Internet -> Network and Sharing Center -> Change adapter settings (should be on the right when you are in the Network and Sharing Center.).
 2. Once inside of the Change adapter settings menu find your Wifi network connection and right click on it and select properties (this might require admin privileges)
+3.Once the Wifi properties appear you are going to search the "This connection uses the following items:" table for "Internet Protocal Version 4 (TCP/IPv4)". SELECT (do not uncheck this properties) and the click Properites. 
