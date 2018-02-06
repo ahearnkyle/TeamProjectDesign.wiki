@@ -1,5 +1,7 @@
 This page will allow you to setup your video stream on the raspberry pi and the client computer. 
 
+NEED TO PUT THE TUTORIAL TO SETTING UP THE RASPBERRY PI AS AN ACCESS POINT AND ALL OTHER LINKS THAT HELP ME. 
+
 Below are the changes that you will have to make to your client machine to have the stream work correctly:
 
 WINDOWS:
