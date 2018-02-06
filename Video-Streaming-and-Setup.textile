@@ -10,4 +10,10 @@ WINDOWS:
 IP address: 192.169.2.105
 Subnet mask: 255.255.255.0
 Default gateway: (IP address of the Pi) 192.168.2.1 from the tutorial
+5.Then click "OK"
+6.Turn on the raspberry pi and then connect to the raspberry pi's network
+7.run the gstreamerStart.bat file
+8.A window should appear with the video stream!
+
+Troubleshooting:
 
