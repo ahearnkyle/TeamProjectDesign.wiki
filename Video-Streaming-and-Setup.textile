@@ -1,6 +1,13 @@
 This page will allow you to setup your video stream on the raspberry pi and the client computer. 
 
-NEED TO PUT THE TUTORIAL TO SETTING UP THE RASPBERRY PI AS AN ACCESS POINT AND ALL OTHER LINKS THAT HELP ME. 
+You first have to have configure your raspberry pi to for video streaming:
+1.Connect the Camera to the Pi and make sure that it work. (https://www.raspberrypi.org/documentation/configuration/camera.md)
+2.Set up the Raspberry Pi to be an access point with this tutorial: https://dev.px4.io/en/qgc/video_streaming.html
+3.Use the following command if you want to start the stream on the Raspberry Pi:
+ 
+raspivid -n -w 1280 -h 720 -b 1000000 -fps 15 -t 0 -o - | gst-launch-1.0 -v fdsrc ! h264parse ! rtph264pay config-interval=10 pt=96 ! udpsink host=<remote_ip> port=<insertPortNumberHere> 
+
+NOTE: the first part of this command is for the purpose of using a raspberry pi camera. Command will change with the camera that is used. 
 
 Below are the changes that you will have to make to your client machine to have the stream work correctly:
 
