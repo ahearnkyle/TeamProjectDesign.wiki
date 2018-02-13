@@ -1,7 +1,16 @@
 This page will allow you to setup your video stream on the raspberry pi and the client computer. 
 
+1.Connect the Pi to a network so that you can download all the packages
+2.Install GStreamer on both the ground station and pi. Specifically follow the the following guide: https://github.com/mavlink/qgroundcontrol/blob/master/src/VideoStreaming/README.md
+3.Next you will configure your pi as a wifi access point
+
+
+
 You first have to have configure your raspberry pi to for video streaming:
-1.Connect the Camera to the Pi and make sure that it work. (https://www.raspberrypi.org/documentation/configuration/camera.md)
+1.Connect the Camera to the Pi and make sure that it work.
+
+2.
+ (https://www.raspberrypi.org/documentation/configuration/camera.md)
 2.Set up the Raspberry Pi to be an access point with this tutorial: https://dev.px4.io/en/qgc/video_streaming.html
 3.Use the following command if you want to start the stream on the Raspberry Pi:
  
@@ -26,3 +35,6 @@ Default gateway: (IP address of the Pi) 192.168.2.1 from the tutorial
 
 Troubleshooting:
 
+Sources: 
+https://dev.px4.io/en/qgc/video_streaming.html
+https://www.raspberrypi.org/documentation/configuration/camera.md
