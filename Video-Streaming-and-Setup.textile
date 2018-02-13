@@ -4,6 +4,9 @@ This page will allow you to setup your video stream on the raspberry pi and the 
 2.Install GStreamer on both the ground station and pi. Specifically follow the the following guide: https://github.com/mavlink/qgroundcontrol/blob/master/src/VideoStreaming/README.md
 3.Next you will configure your pi as a wifi access point
 
+run the following command to install to install hostapd and udhcpd
+<pre><code>sudo apt-get install hostapd udhcpd</code></pre>
+
 
 
 You first have to have configure your raspberry pi to for video streaming:
