@@ -7,6 +7,16 @@ This page will allow you to setup your video stream on the raspberry pi and the 
 run the following command to install to install hostapd and udhcpd
 <pre><code>sudo apt-get install hostapd udhcpd</code></pre>
 
+Edit the /etc/udhcpd.conf file and un-comment and update the following fields in the file
+<pre><code>start 192.168.2.100 # This is the range of IPs that the hostspot will give to client devices.
+end 192.168.2.200
+interface wlan0
+remaining yes
+opt dns 8.8.8.8 4.2.2.2
+opt subnet 255.255.255.0
+opt router 192.168.2.1 # The Onboard Computer's IP address on wlan0 which we will set up shortly.
+opt lease 864000</code></pre>
+
 
 
 You first have to have configure your raspberry pi to for video streaming:
