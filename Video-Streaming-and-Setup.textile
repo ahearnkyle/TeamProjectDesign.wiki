@@ -19,8 +19,7 @@ opt lease 864000</code></pre>
 Once you have made the changes save the file.
 
 Then edit the /etc/default/udhcpd and update the line:
-<pre><code>DHCPD_ENABLED="no"</code></pre>
-to
+<pre><code>DHCPD_ENABLED="no"</code></pre>to
 <pre><code>#DHCPD_ENABLE="no"</code></pre>
 Once you have made the changes save the file.
 
@@ -32,8 +31,7 @@ netmask 255.255.255.0
 network 192.168.2.0
 broadcast 192.168.2.255
 wireless-power off</code></pre>
-Once you have made the changes save the file. 
-
+Once you have made the changes save the file.
 if your /etc/network/interfaces has the following lines: 
 <pre><code>allow-hotplug wlan0
 wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf
@@ -73,6 +71,8 @@ Then save the file.
 Run the following line: 
 <pre><code>sudo update-rc.d hostapd enable
 sudo update-rc.d udhcpd enable</code></pre>
+
+
 You first have to have configure your raspberry pi to for video streaming:
 1.Connect the Camera to the Pi and make sure that it work.
 
