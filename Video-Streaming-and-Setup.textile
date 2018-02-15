@@ -77,6 +77,12 @@ sudo update-rc.d udhcpd enable</code></pre>
 Now you need to be able to start the stream from the raspberry pi. Create the following bash script on your pi:
 <pre><code>#!/bin/bash
 raspivid -n -fl -w 640 -h 480 -b 1000000 -fps 15 -t 0 -o - | get-launch-1.0 -v fdsrc ! h264parse ! rtph264pay config-interval=10 pt=96 ! udpsink host=192.168.2.105 port=5600</code></pre>
+THen run the following command to edit the rc.local file:
+<pre><code>sudo nano /etc/rc.local</code></pre>
+Then edit the file to have the following line:
+<pre><code>./PATH_TO_YOUR_BASH_SCRIPT/theBashScript &</code></pre>
+This will allow your stream to start when the pi is powered up. 
+*You are not done with configuring the raspberry pi!*
 
 You first have to have configure your raspberry pi to for video streaming:
 1.Connect the Camera to the Pi and make sure that it work.
