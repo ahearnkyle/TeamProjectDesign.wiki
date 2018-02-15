@@ -16,9 +16,63 @@ opt dns 8.8.8.8 4.2.2.2
 opt subnet 255.255.255.0
 opt router 192.168.2.1 # The Onboard Computer's IP address on wlan0 which we will set up shortly.
 opt lease 864000</code></pre>
+Once you have made the changes save the file.
 
+Then edit the /etc/default/udhcpd and update the line:
+<pre><code>DHCPD_ENABLED="no"</code></pre>
+to
+<pre><code>#DHCPD_ENABLE="no"</code></pre>
+Once you have made the changes save the file.
 
+Edit the /etc/network/interfaces file replace the "iface wlan0 inet dhcp" or "iface wlan0 inet manual" with the following
+<pre><code>auto wlan0
+iface wlan0 inet static
+address 192.168.2.1
+netmask 255.255.255.0
+network 192.168.2.0
+broadcast 192.168.2.255
+wireless-power off</code></pre>
+Once you have made the changes save the file. 
 
+if your /etc/network/interfaces has the following lines: 
+<pre><code>allow-hotplug wlan0
+wpa-roam /etc/wpa_supplicant/wpa_supplicant.conf
+iface default inet dhcp</code></pre>
+comment them out with a # and save the file. 
+
+Edit the /etc/hostapd/hostapd.conf file. If it does not exist just create one. Then add the following lines:
+(NOTE: we are using a Raspberry Pi Zero 1.2 which does not come with a wifi module build in so for this project we used a commercial off the shelf wifi adapter. This could effect the setting of this file.)
+<pre><code>auth_algs=1
+channel=6            
+hw_mode=g
+macaddr_acl=0
+ieee80211n=1 
+ignore_broadcast_ssid=0
+interface=wlan0
+wpa=2
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP
+rsn_pairwise=CCMP
+driver=nl80211
+
+ssid=YourNetworkName # Change this to what ever you would like. 
+wpa_passphrase=YourNetworkPassword # Change this to what ever you would like. 
+
+wmm_enable=1
+ctrl_interface=/var/run/hostapd
+ctrl_interface_group=0
+</code></pre>
+Then save the file. 
+
+Edit the /etc/default/hostad and change the following line:
+<pre><code>#DAEMON_CONF=""</code></pre>
+ to 
+<pre><code>DAEMON_CONF="/etc/hostapd/hostapd.conf"</code></pre>
+Then save the file. 
+
+Run the following line: 
+<pre><code>sudo update-rc.d hostapd enable
+sudo update-rc.d udhcpd enable</code></pre>
 You first have to have configure your raspberry pi to for video streaming:
 1.Connect the Camera to the Pi and make sure that it work.
 
